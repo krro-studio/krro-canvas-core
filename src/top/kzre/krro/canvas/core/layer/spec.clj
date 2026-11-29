@@ -1,7 +1,13 @@
 (ns top.kzre.krro.canvas.core.layer.spec
   "图层数据规格 —— 公共属性集中定义，特有属性由 multi-spec 分派。
    移除 :merged 类型（它只是内部合并描述，不是图层）。"
-  (:require [clojure.spec.alpha :as s]))
+  (:require
+   [clojure.spec.alpha :as s])
+  (:import
+   [top.kzre.krro.util.math KMath]))
+
+(defonce ^:private identity-matrix (KMath/mat2dIdentity))
+
 
 (s/def ::float-array
   #(instance? (Class/forName "[F") %))
@@ -73,3 +79,6 @@
   "返回图层是否可见。"
   [layer]
   (:visible? layer true))
+
+(defn transform [layer]
+  (:transform layer identity-matrix))

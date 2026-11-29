@@ -32,7 +32,7 @@
 
 (re-export
   [top.kzre.krro.canvas.core.layer.spec
-   :refer [layer-id layer-type opacity blend-mode visible?]])
+   :refer [layer-id layer-type opacity blend-mode visible? transform]])
 
 (defn ^:deprecated render-layers!
   "渲染图层树到目标画布（预乘视口变换）。

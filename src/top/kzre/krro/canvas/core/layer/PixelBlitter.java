@@ -50,40 +50,81 @@ public final class PixelBlitter {
         private final Mask mask;
 
         private BlitterRequest(BlitterRequestBuilder b) {
-            this.dst        = b.dst;
-            this.viewWidth  = b.viewWidth;
+            this.dst = b.dst;
+            this.viewWidth = b.viewWidth;
             this.viewHeight = b.viewHeight;
-            this.src        = b.src;
-            this.matrix2d   = b.matrix2d;
-            this.blendMode  = b.blendMode;
-            this.opacity    = b.opacity;
+            this.src = b.src;
+            this.matrix2d = b.matrix2d;
+            this.blendMode = b.blendMode;
+            this.opacity = b.opacity;
             this.dirtyTiles = b.dirtyTiles;
-            this.subpixel   = b.subpixel;
-            this.imageMinX  = b.imageMinX;
-            this.imageMinY  = b.imageMinY;
-            this.imageMaxX  = b.imageMaxX;
-            this.imageMaxY  = b.imageMaxY;
-            this.mask       = b.mask;
+            this.subpixel = b.subpixel;
+            this.imageMinX = b.imageMinX;
+            this.imageMinY = b.imageMinY;
+            this.imageMaxX = b.imageMaxX;
+            this.imageMaxY = b.imageMaxY;
+            this.mask = b.mask;
         }
 
         public static BlitterRequestBuilder builder() {
             return new BlitterRequestBuilder();
         }
 
-        public double getImageMinX() { return imageMinX; }
-        public double getImageMinY() { return imageMinY; }
-        public double getImageMaxX() { return imageMaxX; }
-        public double getImageMaxY() { return imageMaxY; }
-        public TiledCanvas getDst()  { return dst; }
-        public int getViewWidth()    { return viewWidth; }
-        public int getViewHeight()   { return viewHeight; }
-        public TiledCanvas getSrc()  { return src; }
-        public float[] getMatrix2d() { return matrix2d; }
-        public String getBlendMode() { return blendMode; }
-        public float getOpacity()    { return opacity; }
-        public Set<Long> getDirtyTiles() { return dirtyTiles; }
-        public boolean isSubpixel()  { return subpixel; }
-        public Mask getMask()        { return mask; }
+        public double getImageMinX() {
+            return imageMinX;
+        }
+
+        public double getImageMinY() {
+            return imageMinY;
+        }
+
+        public double getImageMaxX() {
+            return imageMaxX;
+        }
+
+        public double getImageMaxY() {
+            return imageMaxY;
+        }
+
+        public TiledCanvas getDst() {
+            return dst;
+        }
+
+        public int getViewWidth() {
+            return viewWidth;
+        }
+
+        public int getViewHeight() {
+            return viewHeight;
+        }
+
+        public TiledCanvas getSrc() {
+            return src;
+        }
+
+        public float[] getMatrix2d() {
+            return matrix2d;
+        }
+
+        public String getBlendMode() {
+            return blendMode;
+        }
+
+        public float getOpacity() {
+            return opacity;
+        }
+
+        public Set<Long> getDirtyTiles() {
+            return dirtyTiles;
+        }
+
+        public boolean isSubpixel() {
+            return subpixel;
+        }
+
+        public Mask getMask() {
+            return mask;
+        }
     }
 
     public static final class BlitterRequestBuilder {
@@ -93,16 +134,16 @@ public final class PixelBlitter {
         private int viewWidth;
         private int viewHeight;
         private TiledCanvas src;
-        private float[] matrix2d   = IDENTITY_MATRIX;
-        private String blendMode   = Blends.NORMAL;
-        private float opacity      = 1.0f;
+        private float[] matrix2d = IDENTITY_MATRIX;
+        private String blendMode = Blends.NORMAL;
+        private float opacity = 1.0f;
         private Set<Long> dirtyTiles;
-        private boolean subpixel   = false;
-        private double imageMinX   = 0;
-        private double imageMinY   = 0;
-        private double imageMaxX   = Double.MAX_VALUE;
-        private double imageMaxY   = Double.MAX_VALUE;
-        private Mask mask          = NoMask.INSTANCE;
+        private boolean subpixel = false;
+        private double imageMinX = 0;
+        private double imageMinY = 0;
+        private double imageMaxX = Double.MAX_VALUE;
+        private double imageMaxY = Double.MAX_VALUE;
+        private Mask mask = NoMask.INSTANCE;
 
         public BlitterRequestBuilder dst(TiledCanvas dst) {
             this.dst = dst;
@@ -110,7 +151,7 @@ public final class PixelBlitter {
         }
 
         public BlitterRequestBuilder viewSize(int width, int height) {
-            this.viewWidth  = width;
+            this.viewWidth = width;
             this.viewHeight = height;
             return this;
         }
@@ -159,20 +200,20 @@ public final class PixelBlitter {
         }
 
         public BlitterRequest build() {
-            if (dst == null)        throw new IllegalStateException("dst is required");
-            if (src == null)        throw new IllegalStateException("src is required");
-            if (viewWidth <= 0)     throw new IllegalStateException("viewWidth must be positive");
-            if (viewHeight <= 0)    throw new IllegalStateException("viewHeight must be positive");
-            if (blendMode == null)  throw new IllegalStateException("blendMode must not be null");
+            if (dst == null) throw new IllegalStateException("dst is required");
+            if (src == null) throw new IllegalStateException("src is required");
+            if (viewWidth <= 0) throw new IllegalStateException("viewWidth must be positive");
+            if (viewHeight <= 0) throw new IllegalStateException("viewHeight must be positive");
+            if (blendMode == null) throw new IllegalStateException("blendMode must not be null");
             if (opacity < 0f || opacity > 1f)
                 throw new IllegalStateException("opacity must be in [0,1]: " + opacity);
-            if (matrix2d == null)   throw new IllegalStateException("matrix2d must not be null");
+            if (matrix2d == null) throw new IllegalStateException("matrix2d must not be null");
             if (dirtyTiles == null) throw new IllegalStateException("dirtyTiles must not be null");
-            if (mask == null)       throw new IllegalStateException("mask must not be null");
-            if (dst.getChannels() != 4){
+            if (mask == null) throw new IllegalStateException("mask must not be null");
+            if (dst.getChannels() != 4) {
                 throw new IllegalStateException("dst.getChannels() != 4, PixelBlitter only works on RGBA channels");
             }
-            if (src.getChannels() != 4){
+            if (src.getChannels() != 4) {
                 throw new IllegalStateException("src.getChannels() != 4, PixelBlitter only works on RGBA channels");
             }
             return new BlitterRequest(this);
@@ -269,19 +310,19 @@ public final class PixelBlitter {
 
         @Override
         protected void compute() {
-            float opacity    = request.getOpacity();
-            TiledCanvas dst  = request.getDst();
-            int tileSize     = dst.getTileSize();
-            int viewWidth    = request.getViewWidth();
-            int viewHeight   = request.getViewHeight();
-            TiledCanvas src  = request.getSrc();
+            float opacity = request.getOpacity();
+            TiledCanvas dst = request.getDst();
+            int tileSize = dst.getTileSize();
+            int viewWidth = request.getViewWidth();
+            int viewHeight = request.getViewHeight();
+            TiledCanvas src = request.getSrc();
             String blendMode = request.getBlendMode();
-            double minX      = request.getImageMinX();
-            double minY      = request.getImageMinY();
-            double maxX      = request.getImageMaxX();
-            double maxY      = request.getImageMaxY();
-            Mask mask        = request.getMask();
-            boolean noMask   = (mask == NoMask.INSTANCE);
+            double minX = request.getImageMinX();
+            double minY = request.getImageMinY();
+            double maxX = request.getImageMaxX();
+            double maxY = request.getImageMaxY();
+            Mask mask = request.getMask();
+            boolean noMask = (mask == NoMask.INSTANCE);
 
             int tileX = TiledCanvas.unpackTx(tileKey);
             int tileY = TiledCanvas.unpackTy(tileKey);
@@ -309,7 +350,7 @@ public final class PixelBlitter {
             int channels = dst.getChannels();
 
             float[] srcPixel = pool4f.acquire();
-            float[] res      = pool4f.acquire();
+            float[] res = pool4f.acquire();
             try {
                 // ═══════════════ 快路径（仅无蒙版） ═══════════════
                 if (noMask
@@ -382,27 +423,27 @@ public final class PixelBlitter {
         BlitTaskTransform(BlitterRequest request, long tileKey, float[] inv) {
             this.request = request;
             this.tileKey = tileKey;
-            this.inv     = inv;
+            this.inv = inv;
         }
 
         @Override
         protected void compute() {
             TiledCanvas dst = request.getDst();
-            int tileSize    = dst.getTileSize();
+            int tileSize = dst.getTileSize();
             if (inv == null) return;
 
-            TiledCanvas src  = request.getSrc();
-            int viewWidth    = request.getViewWidth();
-            int viewHeight   = request.getViewHeight();
+            TiledCanvas src = request.getSrc();
+            int viewWidth = request.getViewWidth();
+            int viewHeight = request.getViewHeight();
             String blendMode = request.getBlendMode();
-            float opacity    = request.getOpacity();
+            float opacity = request.getOpacity();
             boolean subpixel = request.isSubpixel();
-            double clipMinX  = request.getImageMinX();
-            double clipMinY  = request.getImageMinY();
-            double clipMaxX  = request.getImageMaxX();
-            double clipMaxY  = request.getImageMaxY();
-            Mask mask        = request.getMask();
-            boolean noMask   = (mask == NoMask.INSTANCE);
+            double clipMinX = request.getImageMinX();
+            double clipMinY = request.getImageMinY();
+            double clipMaxX = request.getImageMaxX();
+            double clipMaxY = request.getImageMaxY();
+            Mask mask = request.getMask();
+            boolean noMask = (mask == NoMask.INSTANCE);
 
             int tileX = TiledCanvas.unpackTx(tileKey);
             int tileY = TiledCanvas.unpackTy(tileKey);
@@ -454,9 +495,9 @@ public final class PixelBlitter {
                             float fx = srcX - srcX0;
                             float fy = srcY - srcY0;
 
-                            src.getPixel(srcX0,     srcY0,     s00);
-                            src.getPixel(srcX0 + 1, srcY0,     s10);
-                            src.getPixel( srcX0,     srcY0 + 1, s01);
+                            src.getPixel(srcX0, srcY0, s00);
+                            src.getPixel(srcX0 + 1, srcY0, s10);
+                            src.getPixel(srcX0, srcY0 + 1, s01);
                             src.getPixel(srcX0 + 1, srcY0 + 1, s11);
 
                             RGB.preMultiAlpha(s00);
@@ -536,7 +577,7 @@ public final class PixelBlitter {
     /**
      * 检测源 tile 在指定区域内是否完全不透明（alpha ≥ 1 - ε）。
      * 只扫描有效区域（边缘 tile 不会扫全 tile）。
-     *
+     * <p>
      * 若命中第一个半透明像素立即返回 false，半透明 tile 检测很快。
      * 不透明 tile 需要扫完整个区域，但之后可走 memcpy 快路径。
      */
