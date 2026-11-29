@@ -14,6 +14,7 @@
    中间画布的清理由 batch/render 内部处理（tracker + 正常流显式 .clear），
    本层只负责初始画布的生命周期。"
   (:require
+    [top.kzre.krro.canvas.core.layer.spec :as spec]
    [top.kzre.krro.canvas.core.layer.group :as group]
    [top.kzre.krro.canvas.core.layer.render.batch :as batch]
    [top.kzre.krro.canvas.core.layer.render.composite :as composite]
@@ -32,9 +33,12 @@
         (fn [^TiledCanvas c]
           (reduce
             (fn [p layer]
-              (promise/then p
-                            (fn [^TiledCanvas c]
-                              (composite/composite-layer layer c opts))))
+              ;; 跳过不可见图层
+              (if (spec/visible? layer)
+                (promise/then p
+                              (fn [^TiledCanvas c]
+                                (composite/composite-layer layer c opts)))
+                p))
             (promise/resolved c)
             layers)))))
 

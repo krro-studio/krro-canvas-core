@@ -144,3 +144,6 @@
   "对指定路径处的图层应用更新函数 f，返回新的图层列表。"
   [layers path f]
   (tp/update-node layers path f children-fn assoc-children-fn))
+
+(defn run-path! [layers path f]
+  (tp/run-path! layers path f children-fn))
