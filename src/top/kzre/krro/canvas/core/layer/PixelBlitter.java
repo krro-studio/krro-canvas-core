@@ -1,6 +1,6 @@
 package top.kzre.krro.canvas.core.layer;
 
-import top.kzre.colorutils.blend.Blends;
+import top.kzre.colorutils.blend.Blend;
 import top.kzre.colorutils.color.RGB;
 import top.kzre.krro.canvas.core.Mask;
 import top.kzre.krro.canvas.core.NoMask;
@@ -27,6 +27,7 @@ import java.util.concurrent.RecursiveAction;
  * </ul>
  * 快路径（memcpy / 全覆盖）仅在无蒙版时可用——蒙版使逐像素合成成为必须。
  */
+@Deprecated
 public final class PixelBlitter {
 
     // ═══════════════════════════════════════════════
@@ -135,7 +136,7 @@ public final class PixelBlitter {
         private int viewHeight;
         private TiledCanvas src;
         private float[] matrix2d = IDENTITY_MATRIX;
-        private String blendMode = Blends.NORMAL;
+        private String blendMode = Blend.NORMAL;
         private float opacity = 1.0f;
         private Set<Long> dirtyTiles;
         private boolean subpixel = false;
@@ -355,7 +356,7 @@ public final class PixelBlitter {
                 // ═══════════════ 快路径（仅无蒙版） ═══════════════
                 if (noMask
                         && opacity >= 1.0f - ALPHA_THRESHOLD
-                        && Blends.NORMAL.equals(blendMode)
+                        && Blend.NORMAL.equals(blendMode)
                         && isRegionOpaque(srcData, tileSize, ex0, ey0, bw, bh)) {
 
                     boolean fullTile = (ex0 == x0 && ey0 == y0
@@ -397,7 +398,7 @@ public final class PixelBlitter {
                                 if (srcPixel[3] < ALPHA_THRESHOLD) continue;
                             }
 
-                            Blends.blendWithAlpha(blendMode,
+                            Blend.blendWithAlpha(blendMode,
                                     dstData, idx,
                                     dstData, idx,
                                     srcPixel, 0);
@@ -544,11 +545,11 @@ public final class PixelBlitter {
                         // ── 快路径：仅无蒙版且全覆盖 ──
                         if (noMask
                                 && aSrc >= 1.0f - ALPHA_THRESHOLD
-                                && Blends.NORMAL.equals(blendMode)) {
+                                && Blend.NORMAL.equals(blendMode)) {
                             System.arraycopy(srcColor, 0, dstData, dstIdx, 3);
                             dstData[dstIdx + 3] = 1.0f;
                         } else {
-                            Blends.blendWithAlpha(blendMode,
+                            Blend.blendWithAlpha(blendMode,
                                     dstData, dstIdx,
                                     dstData, dstIdx,
                                     srcColor, 0);
